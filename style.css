@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #000010, #001f3f 70%, #000010);
+  font-family: 'Poppins', sans-serif;
+}
+
+.logo-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Harflar chiqish animatsiyasi */
+.logo span {
+  display: inline-block;
+  font-size: 6rem;
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 40px #00eaff;
+  opacity: 0;
+  transform: translateY(80px) scale(0.9) rotate(2deg);
+  animation: glitchRise 1.4s steps(6, end) forwards;
+}
+
+/* Harflar ketma-ket chiqadi */
+.logo span:nth-child(1) { animation-delay: 0.3s; }
+.logo span:nth-child(2) { animation-delay: 0.6s; }
+.logo span:nth-child(3) { animation-delay: 0.9s; }
+.logo span:nth-child(4) { animation-delay: 1.2s; }
+.logo span:nth-child(5) { animation-delay: 1.5s; }
+.logo span:nth-child(6) { animation-delay: 1.8s; }
+.logo span:nth-child(7) { animation-delay: 2.1s; }
+
+/* Qotib-qotib chiqish effekti */
+@keyframes glitchRise {
+  0% {
+    opacity: 0;
+    transform: translateY(80px) scale(0.9) rotate(2deg);
+    filter: blur(5px);
+  }
+  30% {
+    opacity: 0.4;
+    transform: translateY(40px) scale(0.93) rotate(-3deg);
+  }
+  60% {
+    opacity: 0.7;
+    transform: translateY(10px) scale(1.02) rotate(2deg);
+  }
+  80% {
+    opacity: 0.9;
+    transform: translateY(-5px) scale(0.98) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+
+/* Neon pulsatsiya */
+@keyframes neonPulse {
+  0% {
+    text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 40px #00eaff;
+  }
+  100% {
+    text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff, 0 0 60px #ff00ff;
+  }
+}
+
+.logo span {
+  animation-name: glitchRise, neonPulse;
+  animation-duration: 1.4s, 3s;
+  animation-timing-function: steps(6, end), ease-in-out;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: forwards;
+}
+
+/* FON harakatlanishi */
+.background {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 20% 20%, #00eaff33, transparent 70%),
+    radial-gradient(circle at 80% 80%, #ff00ff33, transparent 70%),
+    radial-gradient(circle at 50% 50%, #00ff9d33, transparent 70%);
+  animation: moveBackground 15s linear infinite;
+  filter: blur(40px);
+  z-index: 1;
+}
+
+@keyframes moveBackground {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-25%, -25%) rotate(180deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
